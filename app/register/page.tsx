@@ -1,32 +1,35 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState, type FormEvent } from 'react';
-import { AuthCard } from '@/components/auth/AuthCard';
-import { useAuth } from '@/components/auth/AuthProvider';
-import { AlertBanner } from '@/components/ui/AlertBanner';
-import { FormField } from '@/components/ui/FormField';
-import { registerUser } from '@/lib/api/auth';
-import { ApiError } from '@/lib/api/client';
-import { AUTH_MESSAGES } from '@/lib/i18n/auth';
+import Link from "next/link";
+import {useRouter} from "next/navigation";
+import {useEffect, useState, type FormEvent} from "react";
+import {AuthCard} from "@/components/auth/AuthCard";
+import {useAuth} from "@/components/auth/AuthProvider";
+import {AlertBanner} from "@/components/ui/AlertBanner";
+import {FormField} from "@/components/ui/FormField";
+import {registerUser} from "@/lib/api/auth";
+import {ApiError} from "@/lib/api/client";
+import {AUTH_MESSAGES} from "@/lib/i18n/auth";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { user, isLoading: authLoading, setUser } = useAuth();
+  const {user, isLoading: authLoading, setUser} = useAuth();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
-  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [errorState, setErrorState] = useState<{ message: string; requestId?: string | null } | null>(null);
+  const [errorState, setErrorState] = useState<{
+    message: string;
+    requestId?: string | null;
+  } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     if (!authLoading && user) {
-      router.replace('/app');
+      router.replace("/app");
     }
   }, [authLoading, user, router]);
 
@@ -45,13 +48,16 @@ export default function RegisterPage() {
         password_confirmation: passwordConfirmation,
       });
       setUser(response.user);
-      router.replace('/verify-email');
+      /** Email verification is temporarily disabled and will be re-enabled later. */
+      router.replace(
+        response.user.email_verified_at ? "/app" : "/verify-email",
+      );
     } catch (error) {
       if (error instanceof ApiError) {
-        setErrorState({ message: error.message, requestId: error.requestId });
+        setErrorState({message: error.message, requestId: error.requestId});
         setFieldErrors(error.fields);
       } else {
-        setErrorState({ message: AUTH_MESSAGES.errors.UNKNOWN_ERROR });
+        setErrorState({message: AUTH_MESSAGES.errors.UNKNOWN_ERROR});
       }
     } finally {
       setSubmitting(false);
@@ -64,8 +70,11 @@ export default function RegisterPage() {
       subtitle={AUTH_MESSAGES.register.subtitle}
       footer={
         <p>
-          {AUTH_MESSAGES.register.hasAccountText}{' '}
-          <Link href="/login" className="font-semibold text-blue-700 hover:underline">
+          {AUTH_MESSAGES.register.hasAccountText}{" "}
+          <Link
+            href="/login"
+            className="font-semibold text-blue-700 hover:underline"
+          >
             {AUTH_MESSAGES.register.loginLink}
           </Link>
         </p>
@@ -148,7 +157,9 @@ export default function RegisterPage() {
           disabled={submitting}
           className="w-full rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {submitting ? AUTH_MESSAGES.register.submittingButton : AUTH_MESSAGES.register.submitButton}
+          {submitting
+            ? AUTH_MESSAGES.register.submittingButton
+            : AUTH_MESSAGES.register.submitButton}
         </button>
       </form>
     </AuthCard>
