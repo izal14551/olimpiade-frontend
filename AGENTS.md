@@ -29,6 +29,7 @@ If the PRD, blueprint, code, and generated OpenAPI types disagree, **stop and re
 - You must follow all existing code conventions used in this app. When creating or editing a file, check sibling files for structure, approach, and naming.
 - Use descriptive names for variables, functions, and components. For example, `isRegistrationConfirmed`, not `check()`.
 - Check for existing components and hooks to reuse before writing new ones.
+- Place reusable widgets and UI components shared across multiple features in `components/shared/` (and keep feature-specific components in their feature folder).
 
 ## Verification Scripts
 
