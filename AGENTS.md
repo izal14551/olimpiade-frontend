@@ -30,6 +30,8 @@ If the PRD, blueprint, code, and generated OpenAPI types disagree, **stop and re
 - Use descriptive names for variables, functions, and components. For example, `isRegistrationConfirmed`, not `check()`.
 - Check for existing components and hooks to reuse before writing new ones.
 - Place reusable widgets and UI components shared across multiple features in `components/shared/` (and keep feature-specific components in their feature folder).
+- **Clean code, maintainability, & structured files:** follow DRY (extract shared hooks, utilities, and UI components), keep functions and components small with shallow nesting (use early returns), avoid over-engineering, and organize files consistently (`app/`, `components/shared/`, `components/<feature>/`, `lib/api/`, `lib/i18n/`, `lib/utils/`, `lib/enums/`).
+- Prefer well-maintained, reputable libraries (such as `lucide-react`, `sanitize-html`, `@tanstack/react-query`) over reimplementing standard functionality from scratch so the code stays clean and maintainable, while keeping the CBT bundle light and requesting human approval before adding new dependencies.
 
 ## Verification Scripts
 
