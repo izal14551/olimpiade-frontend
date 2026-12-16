@@ -1,32 +1,35 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { AuthProvider } from '@/components/auth/AuthProvider';
-import { AUTH_MESSAGES } from '@/lib/i18n/auth';
-import './globals.css';
+import type {Metadata} from "next";
+import {Geist, Geist_Mono} from "next/font/google";
+import {AuthProvider} from "@/components/auth/AuthProvider";
+import {QueryProvider} from "@/components/providers/QueryProvider";
+import {AUTH_MESSAGES} from "@/lib/i18n/auth";
+import "./globals.css";
 
 const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: AUTH_MESSAGES.common.appName,
-  description: 'Portal publik dan area peserta Platform Olimpiade Multi-Event.',
+  description: "Portal publik dan area peserta Platform Olimpiade Multi-Event.",
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({children}: LayoutProps<"/">) {
   return (
     <html
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <AuthProvider>{children}</AuthProvider>
+        <QueryProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </QueryProvider>
       </body>
     </html>
   );

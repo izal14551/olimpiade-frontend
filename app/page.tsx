@@ -1,31 +1,14 @@
-import Link from 'next/link';
-import { HOME_MESSAGES } from '@/lib/i18n/home';
+import Link from "next/link";
+import type {ReactElement} from "react";
+import {EventCatalogClient} from "@/components/events/EventCatalogClient";
+import {PublicNavbar} from "@/components/shared/PublicNavbar";
+import {EVENT_MESSAGES} from "@/lib/i18n/events";
+import {HOME_MESSAGES} from "@/lib/i18n/home";
 
-export default function HomePage() {
+export default function HomePage(): ReactElement {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/" className="text-base font-bold tracking-tight text-blue-700 sm:text-lg">
-            {HOME_MESSAGES.nav.brand}
-          </Link>
-
-          <nav aria-label="Navigasi utama" className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/login"
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:ring-2 focus:ring-blue-600"
-            >
-              {HOME_MESSAGES.nav.login}
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-lg bg-blue-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-blue-800 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
-            >
-              {HOME_MESSAGES.nav.register}
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <PublicNavbar />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
@@ -43,22 +26,25 @@ export default function HomePage() {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/register"
+              href="/events"
               className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
             >
-              {HOME_MESSAGES.hero.primaryCta}
+              {EVENT_MESSAGES.nav.events}
             </Link>
             <Link
-              href="/login"
+              href="/register"
               className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:ring-2 focus:ring-blue-600"
             >
-              {HOME_MESSAGES.hero.secondaryCta}
+              {HOME_MESSAGES.hero.primaryCta}
             </Link>
           </div>
         </section>
 
         <section className="mt-10" aria-labelledby="alur-peserta-heading">
-          <h2 id="alur-peserta-heading" className="text-lg font-bold text-slate-900 sm:text-xl">
+          <h2
+            id="alur-peserta-heading"
+            className="text-lg font-bold text-slate-900 sm:text-xl"
+          >
             {HOME_MESSAGES.steps.title}
           </h2>
 
@@ -71,23 +57,37 @@ export default function HomePage() {
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">
                   {item.step}
                 </span>
-                <h3 className="mt-3 text-sm font-semibold text-slate-900">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.description}</p>
+                <h3 className="mt-3 text-sm font-semibold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  {item.description}
+                </p>
               </article>
             ))}
           </div>
         </section>
 
         <section
-          className="mt-10 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center"
+          className="mt-10 space-y-4"
           aria-labelledby="katalog-event-heading"
         >
-          <h2 id="katalog-event-heading" className="text-base font-semibold text-slate-900">
-            {HOME_MESSAGES.catalogPlaceholder.title}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            {HOME_MESSAGES.catalogPlaceholder.description}
-          </p>
+          <div className="flex items-center justify-between gap-4">
+            <h2
+              id="katalog-event-heading"
+              className="text-lg font-bold text-slate-900 sm:text-xl"
+            >
+              {EVENT_MESSAGES.catalog.title}
+            </h2>
+            <Link
+              href="/events"
+              className="text-sm font-semibold text-blue-700 hover:underline"
+            >
+              {EVENT_MESSAGES.nav.events}
+            </Link>
+          </div>
+
+          <EventCatalogClient limit={3} showFilters={false} />
         </section>
       </main>
     </div>
